@@ -15,15 +15,17 @@ export default async function() {
       store.api.piped[0] = pi;
     store.api.invidious[0] = iv;
     store.player.usePiped = !useInvidious;
-
-  } else  {
-      store.api.piped = [ "https://pipedapi.wireway.ch","https://pipedapi.reallyaweso.me","https://api.piped.private.coffee" ];
-      store.api.invidious = [ "https://invidious.kemonomimi.nl","https://lekker.gay","https://yt.omada.cafe" ];
+    
+  } else await fetch('https://raw.githubusercontent.com/error-reporting/Uma/v1/dynamic_instances.json')
+    .then(res => res.json())
+    .then(data => {
+      store.api.piped = data.piped;
+      store.api.invidious = data.invidious;
       store.api.hyperpipe = 'https://hyperpipeapi.onrender.com';
       store.player.hls.api = [''];
       store.player.usePiped = false  
       store.player.fallback = location.origin;
-  }
+  });
 
 
   if (store.player.hls.on) {
