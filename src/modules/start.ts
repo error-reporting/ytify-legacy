@@ -23,7 +23,7 @@ export default async function() {
       store.api.invidious = data.invidious;
       store.api.hyperpipe = 'https://hyperpipeapi.onrender.com';
       store.player.hls.api = [''];
-      store.player.usePiped = false  
+      store.player.usePiped = true  
       store.player.fallback = location.origin;
   });
 
